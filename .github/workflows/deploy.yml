@@ -33,8 +33,13 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Test validation and statistics
+        run: npm test
       - name: Build
         run: npm run build
+        env:
+          VITE_SUBMISSION_URL: ${{ vars.VITE_SUBMISSION_URL }}
+          VITE_RESPONSE_SHEET_URL: ${{ vars.VITE_RESPONSE_SHEET_URL }}
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload website
